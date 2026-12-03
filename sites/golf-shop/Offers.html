@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="Hall in on (1).jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers</title>
+    <style>
+        footer{
+          background-image:url('GGOLF.jpg');
+          text-align: center;
+          color: #060505;
+          position: relative;
+          overflow: hidden;
+          padding: 49px  19px;
+          border: 1px solid #000;
+        }
+        footer .logo-footer{
+            width: 90px;
+            height: 90px;
+            margin-bottom: 15px;
+        }
+        footer .icon a{
+            color: #FFF;
+            margin: 0 15px;
+            transition: 0.3s;
+            font-size: 22px;
+        }
+        footer .link a{
+            color: #060505;
+            margin: 0 20px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        footer .link a:hover{
+            text-decoration: underline;
+        }
+        footer .gg{
+            background: #847e7e;
+            padding: 11px  19px;
+            color: #060505;
+            border: none;
+            margin-top: 16px;
+            cursor: pointer;
+            border-radius:5px ;
+            font-weight: bold;
+        }
+        .Accessibility{
+            display: none;
+            background: #fff;
+            color: #060505;
+            position: absolute;
+            border-radius: 10px;
+            padding: 20px;
+            bottom: 80px;
+            left: 49%;
+            box-shadow: 0 0 14px rgba(0,0,0,0.3);
+            transform: translateX(-49%);
+            text-align: left;
+        }
+        .dark-mode{
+            background: #222;
+            color: #fff;
+        }
+        footer .dark-mode{
+            background: #111;
+        }
+        .move{
+            top: -20px;
+            width: 100%;
+            height: 60px;
+            position: absolute;
+            background: url(audio-waves.png);
+            background-size: cover;
+        }
+        .offers-container {
+  width: 90%;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  color: #1e3d59;
+  margin-bottom: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.offer-card {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  background: linear-gradient(145deg, #fefefe, #e0f7fa);
+}
+
+.offer-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.offer-images {
+  position: relative;
+  flex: 1 1 400px;
+  max-width: 600px;
+  min-width: 300px;
+  overflow: hidden;
+}
+
+.offer-images img {
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.offer-images img.active {
+  display: block;
+  transform: scale(1.05);
+}
+
+.overlay {
+  position: absolute;
+  top:0; left:0;
+  width: 100%; height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+}
+
+.prev-btn, .next-btn {
+  background-color: rgba(30, 61, 89, 0.7);
+  color: #fff;
+  font-size: 28px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 10px;
+  transition: background 0.3s;
+}
+
+.prev-btn:hover, .next-btn:hover {
+  background-color: rgba(30, 61, 89, 1);
+}
+
+.offer-info {
+  flex: 1 1 350px;
+  padding: 25px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.offer-info h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #0b3d91;
+  font-weight: bold;
+}
+
+.details {
+  display: none;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 10px 0;
+  color: #34495e;
+  direction: ltr;
+}
+
+.offer-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 12px;
+  background: #1e3d59;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  background: #0b3d91;
+  transform: scale(1.05);
+}
+
+.btn.book {
+  background: #ff6b6b;
+}
+
+.btn.book:hover {
+  background: #ff3b3b;
+  transform: scale(1.05);
+}
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        header{
+            background-color: #ffffff;
+            color: rgb(67, 66, 66);
+            width: 100%;
+            padding: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+    
+
+        nav ul li{
+            list-style: none;
+            display: inline-block;
+
+
+        }
+        nav ul li a{
+            text-decoration: none;
+            color: rgb(59, 58, 58);
+            font-size: 18px;
+            padding: 0 15PX;
+        }
+        nav ul li a:hover{
+            background-color: rgb(52, 122, 145);
+            color: rgb(229, 234, 235);
+            border-radius: 50px;
+            
+            
+        }
+        
+        
+
+        #img{
+            margin-left: 5px;
+        }
+         main img{
+            object-fit: cover;
+            top: 60px;
+            width: 1550px;
+         }
+         .offersn { width: 80%; margin: auto; }
+        .offers { background: white; padding: 20px; margin: 20px 0; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .one-offers { position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: 10px; }
+        .oferrs img { width:650px; height: 420px; display: none; }
+        .oferrs  img.inf { display: block; }
+        .btn { padding: 10px 20px; background: green; color: white; border: none; cursor: pointer; margin: 10px; border-radius: 5px; }
+        .details { display: none; text-align: right; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+    <img src="Hall in on (1).jpg" alt="Logo" id="img1" width="70" height="70">
+     <nav>
+        <ul>
+            
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="main.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+        </ul>
+     </nav>
+</header>
+<main>
+    <img src="Untitled design (3).jpg"alt="contact us">
+</main>
+<br><br><br><br><br><br>
+
+<br><br><br><br><br>
+<div class="offersn">
+    <div class="offers-container">
+  <h2 class="section-title">🏌️‍♂️ Exclusive Offers at Hall In One</h2>
+
+  <div class="offer-card modern">
+    <div class="offer-images">
+      <img src="Beautiful Photo.jpeg" class="active" alt="Five rounds image 1">
+      <img src="تنزيل (7).jpeg" alt="Five rounds image 2">
+     
+      <div class="overlay">
+        <button class="prev-btn" onclick="prevSlide(1)">&#10094;</button>
+        <button class="next-btn" onclick="nextSlide(1)">&#10095;</button>
+      </div>
+    </div>
+    <div class="offer-info">
+      <h3>Five rounds</h3>
+      <p class="details" id="details1">
+        ▪ Five nights full board in a luxurious suite<br>
+        ▪ Five rounds - 18 holes<br>
+        ▪ One round guaranteed at the C.V. Stadium<br>
+        ▪ Free digital training session
+      </p>
+      <div class="offer-buttons">
+        <button class="btn" onclick="toggleDetails(1)">Details</button>
+        <button class="btn book" onclick="book(1500,'Five rounds')">Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- بطاقة العرض الثانية -->
+  <div class="offer-card modern">
+    <div class="offer-images">
+      <img src="تنزيل (8).jpeg" class="active" alt="Triple tee image 1">
+      <img src="2026 New Gas Power Golf Buggies 2 4 6 seater 300CC 350CC Lifted Off Road Hunting Black Golf Cart.jpeg" alt="Triple tee image 2">
+      <div class="overlay">
+        <button class="prev-btn" onclick="prevSlide(2)">&#10094;</button>
+        <button class="next-btn" onclick="nextSlide(2)">&#10095;</button>
+      </div>
+    </div>
+    <div class="offer-info">
+      <h3>Triple tee</h3>
+      <p class="details" id="details2">
+        ▪ Two nights' stay in a double room with breakfast<br>
+        ▪ Three rounds - 18 holes<br>
+        ▪ Free trolley<br>
+        ▪ 20% discount for Pro Shop rental
+      </p>
+      <div class="offer-buttons">
+        <button class="btn" onclick="toggleDetails(2)">Details</button>
+        <button class="btn book" onclick="book(1200,'Triple tee')">Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- بطاقة العرض الثالثة -->
+  <div class="offer-card modern">
+    <div class="offer-images">
+      <img src="Paris.jpeg" class="active" alt="Relaxation break image 1">
+      <img src="Untitled design (6).png" alt="Relaxation break image 2">
+      <div class="overlay">
+        <button class="prev-btn" onclick="prevSlide(3)">&#10094;</button>
+        <button class="next-btn" onclick="nextSlide(3)">&#10095;</button>
+      </div>
+    </div>
+    <div class="offer-info">
+      <h3>Relaxation break</h3>
+      <p class="details" id="details3">
+        ▪ Overnight stay with full breakfast<br>
+        ▪ Dinner at one of the resort's restaurants<br>
+        ▪ Complimentary club rental
+      </p>
+      <div class="offer-buttons">
+        <button class="btn" onclick="toggleDetails(3)">Details</button>
+        <button class="btn book" onclick="book(1000,'Relaxation break')">Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+    function nextSlide(id){
+  let imgs = document.querySelectorAll('.offer-card')[id-1].querySelectorAll('.offer-images img');
+  let activeIndex = Array.from(imgs).findIndex(img => img.classList.contains('active'));
+  imgs[activeIndex].classList.remove('active');
+  let nextIndex = (activeIndex+1) % imgs.length;
+  imgs[nextIndex].classList.add('active');
+}
+
+function prevSlide(id){
+  let imgs = document.querySelectorAll('.offer-card')[id-1].querySelectorAll('.offer-images img');
+  let activeIndex = Array.from(imgs).findIndex(img => img.classList.contains('active'));
+  imgs[activeIndex].classList.remove('active');
+  let prevIndex = (activeIndex-1+imgs.length) % imgs.length;
+  imgs[prevIndex].classList.add('active');
+}
+
+function toggleDetails(id){
+  let details = document.getElementById(`details${id}`);
+  if(details){
+    details.style.display = details.style.display==='block'?'none':'block';
+  }
+}
+
+function book(price,name){
+  if(confirm(`The price of ${name} is ${price}$, do you want to book?`)){
+    alert(`${price}$ charged! Booking confirmed for ${name}.`);
+  }
+}
+</script>
+<br><br>
+<br><br>
+<footer>
+        <br><br>
+        <div class="move"></div>
+        <img src="Hall_in_on__1_-removebg-preview.png" alt="logo" class="logo-footer">
+        <div class="icon">
+          <a href="https://x.com/"><img src="twitter (1).png" alt="twitter" class="twitter-footer" width="20px" height="20px"></a>
+          <a href="https://www.instagram.com/holeinone.14/"><img src="instagram (1).png" alt="instagram" class="instagram-footer" width="20px" height="20px"></a>
+          <a href="https://www.youtube.com/@holein2882"><img src="youtube.png" alt="youtube" class="youtube-footer" width="20px" height="20px"></a>
+          <a href="https://www.facebook.com/"><img src="facebook (1).png" alt="facebook" class="facebook-footer" width="20px" height="20px"></a>
+        </div>
+        <div class="link">
+          <a href="contactus.html">Contact Us</a>
+          <a href="booking.html">Booking</a>
+        </div>
+        <button class="gg" onclick="toggleAccessibility()">Accessibility</button>
+        <div class="Accessibility" id="Accessibility1">
+          <p><button onclick="toggleDarkMode()"> Activate dark mode </button></p>
+          <p>If you encounter a problem, call  </p>
+          <p>📞 216-62581-54</p>
+        </div>
+    </footer>
+
+
+</body>
+</html>

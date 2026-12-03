@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://caxdo6pc5x40o"]
+
+[ext_resource type="Script" uid="uid://68h5ripfn27h" path="res://gem.gd" id="1_3niwm"]
+[ext_resource type="SpriteFrames" uid="uid://bgpkgxcmwp300" path="res://Gem.tres" id="1_nlnni"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u0hmu"]
+
+[node name="Gem" type="Area2D"]
+script = ExtResource("1_3niwm")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(5.5, 6)
+scale = Vector2(1.6875, 1.75)
+sprite_frames = ExtResource("1_nlnni")
+animation = &"Gem"
+autoplay = "Gem"
+frame_progress = 0.895185
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5, 7)
+shape = SubResource("CircleShape2D_u0hmu")

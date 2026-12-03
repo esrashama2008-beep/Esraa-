@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تواصل معنا | مدرسة الخنساء</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="school-page">
+  <nav class="navbar navbar-expand-lg sticky-top school-nav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-3" href="index.html">
+        <img class="brand-mark" src="images/logo.jpeg" alt="شعار مدرسة الخنساء">
+        <span><span class="brand-title d-block">مدرسة الخنساء</span><span class="brand-subtitle d-block">تعلم، انتماء، مستقبل</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="فتح القائمة">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav nav-left mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" data-page-link href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" data-page-link href="about.html">عن المدرسة</a></li>
+          <li class="nav-item"><a class="nav-link" data-page-link href="btec.html">BTEC</a></li>
+          <li class="nav-item"><a class="nav-link" data-page-link href="contact.html">تواصل</a></li>
+          <li class="nav-item"><a class="nav-link" data-page-link href="login.html">دخول</a></li>
+          <li class="nav-item"><a class="nav-link" data-page-link href="register.html">تسجيل</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-hero">
+      <div class="container">
+        <p class="eyebrow">تواصل معنا</p>
+        <h1>نسمع ملاحظاتكم ونرحب بأسئلتكم.</h1>
+        <p>يمكنك إرسال رسالة للإدارة أو الاستفسار عن التسجيل والملاحظات العامة من خلال النموذج التالي.</p>
+      </div>
+    </header>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="story-card h-100">
+              <h2 class="section-title">معلومات المدرسة</h2>
+              <div class="contact-item">
+                <span class="contact-dot">م</span>
+                <div>
+                  <h3 class="h6 mb-1">الموقع</h3>
+                  <p class="mb-0 text-secondary">عمان، الأردن</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-dot">هـ</span>
+                <div>
+                  <h3 class="h6 mb-1">الهاتف</h3>
+                  <p class="mb-0 text-secondary">000-000-000</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-dot">ب</span>
+                <div>
+                  <h3 class="h6 mb-1">البريد الإلكتروني</h3>
+                  <p class="mb-0 text-secondary">info@alkhansaa.edu</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form class="form-panel needs-check" novalidate data-success="تم إرسال رسالتك بنجاح. شكرا لتواصلك معنا.">
+              <h2 class="section-title">أرسل رسالة</h2>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="contactName">الاسم</label>
+                  <input class="form-control" id="contactName" type="text" required minlength="3" placeholder="اكتب اسمك">
+                  <div class="invalid-feedback">الاسم مطلوب ويجب أن يكون 3 أحرف على الأقل.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="contactEmail">البريد الإلكتروني</label>
+                  <input class="form-control" id="contactEmail" type="email" required placeholder="name@example.com">
+                  <div class="invalid-feedback">أدخل بريدا إلكترونيا صحيحا.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="contactTopic">نوع الاستفسار</label>
+                  <select class="form-select" id="contactTopic" required>
+                    <option value="">اختاري النوع</option>
+                    <option>تسجيل</option>
+                    <option>ملاحظة عامة</option>
+                  </select>
+                  <div class="invalid-feedback">اختيار نوع الاستفسار مطلوب.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="contactMessage">الرسالة</label>
+                  <textarea class="form-control" id="contactMessage" rows="5" required minlength="10" placeholder="اكتب رسالتك هنا"></textarea>
+                  <div class="invalid-feedback">الرسالة مطلوبة ويجب أن تكون 10 أحرف على الأقل.</div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-success btn-school w-100" type="submit">إرسال الرسالة</button>
+                </div>
+                <div class="col-12 alert-zone"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="school-footer">
+    <div class="container text-center">
+      <div class="footer-links mb-2">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن المدرسة</a>
+      </div>
+      <small>© 2026 مدرسة الخنساء الثانوية للبنات</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

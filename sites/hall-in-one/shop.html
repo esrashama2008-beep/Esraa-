@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golf Shop</title>
+    <link rel="icon" href="Hall in on (1).jpg">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        
+        header{
+            background-color: #fffefe;
+            color: rgb(67, 66, 66);
+            width: 100%;
+            padding: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+    
+
+        nav ul li{
+            list-style: none;
+            display: inline-block;
+
+
+        }
+        nav ul li a{
+            text-decoration: none;
+            color: rgb(59, 58, 58);
+            font-size: 18px;
+            padding: 0 15PX;
+        }
+        nav ul li a:hover{
+            background-color: rgb(52, 122, 145);
+            color: rgb(229, 234, 235);
+            border-radius: 50px;
+            
+            
+        }
+        
+        
+
+        #img{
+            margin-left: 5px;
+        }
+         main img{
+            object-fit: cover;
+            top: 60px;
+            width: 1550px;
+         }
+         * { box-sizing: border-box; font-family: Arial, sans-serif; }
+         body { text-align: center; background: #aae79c; }
+         .container { width: 80%; margin: auto; }
+         .product { background: white; padding: 10px; margin: 10px; border-radius: 5px; box-shadow: 0 0 5px gray; display: inline-block; width: 30%; }
+         .product img { width: 100px; height: 100px; }
+         .cart-icon {  right: 20px; cursor: pointer; font-size: 24px; }
+         .cart { position: absolute;  right: 20px; background: white; padding: 10px; border: 1px solid gray; }
+         .cart-item { display: flex; justify-content: space-between; padding: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+    <img src="Hall in on (1).jpg" alt="Logo" id="img1" width="70" height="70">
+     <nav>
+        <ul>
+            
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="main.html">Home</a></li>
+            <li><a href="Offers.html">Offers</a></li>
+            <li><a href="shop.html">Shop</a></li>
+        </ul>
+     </nav>
+</header>
+
+    <main >
+        <img src="Untitled design (2).jpg" alt="Golf Shop Banner">
+    
+    </main>
+
+    <br><br><br>    <br><br><br>
+    <h3 style="text-align: center;">Shop</h3>
+    <br><br><br>
+    
+<h1>Store</h1>
+    <div class="cart-icon" onclick="toggleCart()" style="text-align: right;">🛒 (<span id="cart-count">0</span>)</div>
+    <div class="cart" id="cart"></div>
+    <div class="container" id="products"></div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Product 1", price: 10, image: "p1.jpg" },
+            { id: 2, name: "Product 2", price: 20, image: "p2.jpg" },
+            { id: 3, name: "Product 3", price: 30, image: " p3.jpg" },
+            { id: 4, name: "Product 4", price: 40, image: "p4.jpg" },
+            { id: 5, name: "Product 5", price: 50, image: "p5.jpg" },
+            { id: 6, name: "Product 6", price: 60, image: " p6.jpg" },
+            { id: 7, name: "Product 7", price: 70, image: "p7.jpg" },
+            { id: 8, name: "Product 8", price: 80, image: "p8.jpg" },
+            { id: 9, name: "Product 9", price: 90, image: "p10.jpg" },
+            { id: 10, name: "Product 10", price: 100, image: "p11.jpg" },
+            { id: 11, name: "Product 11", price: 110, image: "p12.jpg" },
+            { id: 12, name: "Product 12", price: 120, image: " p13.jpg" },
+            { id: 13, name: "Product 13", price: 130, image: "p14.jpg" },
+            { id: 14, name: "Product 14", price: 140, image: "p15.jpg" },
+            { id: 15, name: "Product 15", price: 150, image: "product15.jpg" }
+        ];
+
+        let cart = [];
+
+        function displayProducts() {
+            const container = document.getElementById("products");
+            container.innerHTML = "";
+            products.forEach(product => {
+                container.innerHTML += `
+                    <div class="product">
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>Price: $${product.price}</p>
+                        <button onclick="addToCart(${product.id})">🛍️ Buy</button>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (confirm(`Do you want to buy ${product.name} for $${product.price}?`)) {
+                cart.push(product);
+                updateCart();
+            }
+        }
+
+        function updateCart() {
+            document.getElementById("cart-count").innerText = cart.length;
+            const cartDiv = document.getElementById("cart");
+            cartDiv.innerHTML = "<h2>Cart</h2>";
+            cart.forEach((item, index) => {
+                cartDiv.innerHTML += `<div class='cart-item'>${item.name} - $${item.price} <button onclick='removeFromCart(${index})'>❌</button></div>`;
+            });
+            cartDiv.innerHTML += `<button onclick='checkout()'>Checkout</button>`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const cartDiv = document.getElementById("cart");
+            cartDiv.style.display = cartDiv.style.display === "none" ? "block" : "none";
+        }
+
+        function checkout() {
+            if (confirm("Do you want to proceed with the purchase?")) {
+                alert("Purchase complete! Your order will be delivered soon.");
+                cart = [];
+                updateCart();
+            }
+        }
+
+        displayProducts();
+    </script>
+</body>
+</html>

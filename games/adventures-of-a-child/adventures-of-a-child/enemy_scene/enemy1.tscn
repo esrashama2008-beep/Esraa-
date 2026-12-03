@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://c5h7imaf6kf8f"]
+
+[ext_resource type="Script" uid="uid://c22ret1oy4x1o" path="res://enemy_scene/enemy_1.gd" id="1_in522"]
+[ext_resource type="SpriteFrames" uid="uid://y4vntchtr1bf" path="res://enemy_scene/enemy1.tres" id="2_iqyek"]
+
+[sub_resource type="GDScript" id="GDScript_pur3x"]
+script/source = "extends AnimatedSprite2D
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7k104"]
+size = Vector2(26, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_in522"]
+size = Vector2(42, 50)
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemies"]]
+script = ExtResource("1_in522")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(23, -7)
+sprite_frames = ExtResource("2_iqyek")
+animation = &"attack"
+frame_progress = 0.04021
+script = SubResource("GDScript_pur3x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_7k104")
+
+[node name="AttackArea" type="Area2D" parent="."]
+position = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(23, -5)
+shape = SubResource("RectangleShape2D_in522")
+
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]

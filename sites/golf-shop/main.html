@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <title>Hall in one</title>
+    <link rel="icon" href="Hall in on (1).jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        
+        }
+        body{
+          background-color: rgb(255, 255, 255);
+          margin-top: 80px;
+        }
+        header{
+            background-color: #ffffff;
+            color: rgb(67, 66, 66);
+            width: 100%;
+            padding: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+    
+
+        nav ul li{
+            list-style: none;
+            display: inline-block;
+
+
+        }
+        nav ul li a{
+            text-decoration: none;
+            color: rgb(59, 58, 58);
+            font-size: 18px;
+            padding: 0 15PX;
+        }
+        nav ul li a:hover{
+            background-color: rgb(52, 122, 145);
+            color: rgb(229, 234, 235);
+            border-radius: 50px;
+            
+            
+        }
+        
+        
+
+        #img{
+            margin-left: 5px;
+        }
+      
+         
+         video{
+            object-fit: cover;
+            top: 60px;
+         }
+        
+         
+         #nav2{
+            color: rgb(66, 6, 6);
+            display: flex;
+            
+         }
+    
+         
+            
+      
+         
+         .texts{
+            background-color: #FFF;
+            padding: 40px;
+            max-width: 1000px;
+            margin: auto;
+            align-items: center;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgb(92, 90, 90);
+            display: flex;
+
+         }
+        
+       #space{
+        background-color: green;
+        width: 100px;
+        height: 2px;
+        margin: 20px auto;
+
+       }
+      #div2{
+        background-color: #fff;
+        box-shadow: 0 1px 1.5px rgb(255, 255, 255) ;
+        margin: auto;
+        text-align: center;
+        color: rgb(39, 31, 31);
+        width: 450px;
+        border-radius: 10px;
+        border: #060505;
+
+      }
+      .div-g{
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          flex-wrap: wrap;
+      }
+      div.gallery {
+        background-color: rgb(255, 255, 255);
+        box-shadow: 0 4px 8px rgb(57, 56, 56) ;
+        text-align: center;
+        color: rgb(0, 0, 0);
+        width: 550px;
+        border-radius: 10px;
+        height: 500px;
+        transform: transfrom  all 0.3s ease-in-out;
+
+      }
+
+      
+     
+      
+      div.gallery img {
+        width: 490px;
+        height: 200px;
+        height: auto;
+        transform: transfrom 0.3s ease-in-out;
+
+      }
+      
+      div.desc {
+        padding: 20px;
+        text-align: center;
+        font-size: 16px;
+      }
+      .divv3{
+        background-color: #FFF;
+        padding: 40px;
+        max-width: 900px;
+        margin: auto;
+        align-items: center;
+        border-radius: 10px;
+        margin-top: 20px;
+        box-shadow: 0 4px 10px rgb(0, 0, 0,0.1);
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+
+      }
+      .divv32 {
+        text-align: left;
+            flex: 1;
+            padding-left: 10px;
+      
+      }
+      .imgg32{
+        flex-shrink: 0;
+      }
+    .imgg32 #im4{
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+footer{
+  background-color: #e3e4ba;
+  text-align: center;
+  color: #060505;
+  position: relative;
+  overflow: hidden;
+  padding: 49px  19px;
+  border: 1px solid #000;
+}
+footer .logo-footer{
+  width: 90px;
+  height: 90px;
+  margin-bottom: 15px;
+}
+footer .icon a{
+  color: #FFF;
+  margin: 0 15px;
+  transition: 0.3s;
+  font-size: 22px;
+}
+footer .link a{
+  color: #060505;
+  margin: 0 20px;
+  text-decoration: none;
+  font-size: 16px;
+
+}
+footer .link a:hover{
+  text-decoration: underline;
+}
+footer .gg{
+  background: #847e7e;
+  padding: 11px  19px;
+  color: #060505;
+  border: none;
+  margin-top: 16px;
+  cursor: pointer;
+  border-radius:5px ;
+  font-weight: bold;
+}
+.Accessibility{
+  display: none;
+  background: #fff;
+  color: #060505;
+  position: absolute;
+  border-radius: 10px;
+  padding: 20px;
+  bottom: 80px;
+  left: 49%;
+  box-shadow: 0 0 14px rgba(0,0,0,0.3);
+  transform: translateX(-49%);
+  text-align: left;
+}
+.dark-mode{
+  background: #222;
+  color: #fff;
+}
+footer .dark-mode{
+  background: #111;
+}
+        
+.move{
+  top: -20px;
+  width: 100%;
+  height: 60px;
+  position: absolute;
+  background: url(audio-waves.png);
+  background-size: cover;
+}
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,0.3); /* طبقة غامقة خفيفة */
+}
+
+.overlay h1 {
+    color: white;
+    font-size: 70px;
+    letter-spacing: 4px;
+    font-weight: bold;
+
+    text-shadow: 0 5px 20px rgba(0,0,0,0.7);
+}
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* النص */
+.bubble-text {
+    font-size: 80px;
+    font-weight: bold;
+    color: transparent;
+
+    /* الخلفية داخل النص */
+    background: url("https://i.imgur.com/8bKQ8lP.png");
+    background-size: cover;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    animation: moveBg 10s linear infinite, floatText 3s ease-in-out infinite;
+
+    text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* حركة الفقاعات داخل النص */
+@keyframes moveBg {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 0 -500px;
+    }
+}
+
+/* حركة النص نفسه (يطفي ويطلع شوي) */
+@keyframes floatText {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+        
+    </style>
+</head>
+<body>
+  <script>
+    function toggleAccessibility(){
+      var panel=document.getElementById("Accessibility1");
+      panel.style.display=panel.style.display=="block"?
+"none":"block";    }
+function toggleDarkMode(){
+  document.body.classList.toggle("dark-mode");
+}
+  </script>
+<header>
+    <img src="Hall_in_on__1_-removebg-preview.png" alt="Logo" id="img1" width="70" height="70">
+     <nav>
+        <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="Offers.html">Offers</a></li>
+            <li><a href="shop.html">Shop</a></li>
+        </ul>
+     </nav>
+</header>
+<main class="hero">
+
+    <video autoplay loop muted playsinline class="video">
+        <source src="Untitled design.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay">
+        <h1 class="bubble-text">Hall In One</h1>
+    </div>
+
+</main>
+<br><br><br><br><br><br>
+<div class="texts">
+    <div class="text1">
+    <h3> Hall In One</h3>
+    <p>Hole in One is a golf resort in Portugal. The company has recently experienced a surge in demand for its facilities and products.<br>
+         Customers praise its excellent services, well-maintained courses, and luxurious amenities.<br>
+          </p>
+     </div>
+     <div class="img">
+        <img src="image (1) (1).png" alt="golf" id="img1" width="300px" height="300px">
+     </div>
+</div>
+<br><br>
+<br>
+<hr id="space">
+
+<br><br><br><br><br><br><br>
+ <div id="div2">
+<h2>Learn about our playgrounds</h2>
+</div>
+<br><br><br><br><br>
+<div class="div-g">
+<div class="gallery" > 
+  <br>
+      <img src="Untitled design (4).png" alt="plar" width="600" height="400">
+          <div class="desc"><p>CV Golf Course is the most famous in Portugal, known for its <br>stunning views and major tournaments. It offers a perfect<br> blend of challenge and beauty, making it the top choice for golfers worldwide.</p></div>
+  </div>
+  <br><br>
+  <div class="gallery" >
+    <br>
+      <img   src=" Untitled design (5).png" alt="play2" width="600" height="400" >
+    
+    <div class="desc">The second course offers a breathtaking view <br>with a water feature that enhances the beauty of<br> the area. It’s perfect for both family play and tournaments<br>, offering a stunning setting for all to enjoy.</div>
+  </div>
+  <br><br>
+  <div class="gallery" >
+    <br>
+      <img src="Untitled design (6).png" alt="play3"  width="650px" height="650px" >
+    <div class="desc"><p>The three course features a beautiful view of the sea, with<br> an incredible atmosphere. It has hosted two major tournaments <br>and is perfect for both individual and group play  </p></div>
+  </div>
+</div>
+  <script>
+   
+</script>
+  <br><br><br>
+  <hr id="space">
+  <br><br><br><br><br>
+  <div class="divv3">
+    <div class="divv32">
+    <h3 id="h32">Do you want to discover<br> the
+    hotels you will stay in?</h3><br>
+    <p >
+    Click on the following image to
+ learn about the hotels</p></div>
+ <div class="imgg32">
+ <a href="services.html"><img src="Untitled design (8).png" width="250px" height="250px" id="im4"></a>
+</div>
+</div>
+<br><br><br><br>
+<hr id="space">
+<br><br><br><br>
+<footer>
+  <BR><BR>
+  <div class="move"></div>
+  <img src="Hall_in_on__1_-removebg-preview.png" alt="logo" class="logo-footer">
+  <div class="icon">
+    <a href="https://x.com/"><img src="twitter (1).png" alt="twitter" class="twitter-footer" width="20px" height="20px"></a>
+    <a href="https://www.instagram.com/holeinone.14/"><img src="instagram (1).png" alt="instagram" class="instagram-footer" width="20px" height="20px"></a>
+    <a href="https://www.youtube.com/@holein2882"><img src="youtube.png" alt="youtube" class="youtube-footer" width="20px" height="20px"></a>
+    <a href="https://www.facebook.com/"><img src="facebook (1).png" alt="facebook" class="facebook-footer" width="20px" height="20px"></a>
+
+  </div>
+  <div class="link">
+    <a href="contactus.html">Contact Us</a>
+    <a href="booking.html">Booking</a>
+  </div>
+  <button class="gg" onclick="toggleAccessibility()">Accessibility</button>
+  <div class="Accessibility" id="Accessibility1">
+    <p><button onclick="toggleDarkMode()"> Activate dark mode </button></p>
+    <p>If you encounter a problem, call  </p>
+    <p>📞 216-62581-54</p>
+
+  </div>
+  <br><br>
+  
+
+
+
+</footer>
+</body>
+</html>

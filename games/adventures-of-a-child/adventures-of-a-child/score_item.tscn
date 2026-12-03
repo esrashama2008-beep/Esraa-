@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccnwiaojxxolv"]
+
+[ext_resource type="Script" uid="uid://g7uo85ita0a3" path="res://score_item.gd" id="1_d2du7"]
+[ext_resource type="SpriteFrames" uid="uid://di4ttpalx3kt4" path="res://new_sprite_frames.tres" id="2_d1jc1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8pab1"]
+radius = 13.0384
+
+[node name="ScoreItem" type="Area2D"]
+script = ExtResource("1_d2du7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(5.5, 5.5)
+scale = Vector2(1.6875, 1.6875)
+sprite_frames = ExtResource("2_d1jc1")
+animation = &"start"
+autoplay = "start"
+frame_progress = 0.976473
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["score"]]
+position = Vector2(5, 6)
+shape = SubResource("CircleShape2D_8pab1")

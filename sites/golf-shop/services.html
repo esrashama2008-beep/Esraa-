@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="Hall in on (1).jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall In One</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        header{
+            background-color: #ffffff;
+            color: rgb(67, 66, 66);
+            width: 100%;
+            padding: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+    
+        nav ul li{
+            list-style: none;
+            display: inline-block;
+        }
+        nav ul li a{
+            text-decoration: none;
+            color: rgb(59, 58, 58);
+            font-size: 18px;
+            padding: 0 15PX;
+        }
+        nav ul li a:hover{
+            background-color: rgb(27, 83, 48);
+            color: rgb(229, 234, 235);
+            border-radius: 51px;
+        }
+       
+        #imgog{
+            object-fit: cover;
+            top: 60px;
+            width: 1550px;
+        }
+        main h2{
+            font-size:10px;
+            color: #FFF;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .div-g{
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        div.gallery {
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 4px 8px rgb(57, 56, 56);
+    text-align: center;
+    color: rgb(0, 0, 0);
+    width: 550px;
+    height: 500px;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;     
+    padding: 10px;
+}
+
+  
+        div.gallery:hover {
+          
+            width: 550px;
+            height: 500px;
+        }
+        
+       div.gallery img {
+    max-width: 90%;   /* يضبط الصورة داخل الدف */
+    max-height: 60%;  /* يضبط ارتفاع الصورة */
+    object-fit: cover; /* يحافظ على أبعاد الصورة */
+    margin-bottom: 15px; /* مسافة بين الصورة والكلام */
+    border: #000 solid 1px;
+}
+
+div.desc {
+    font-size: 16px;
+    text-align: center;
+}
+        .navbar {
+            left: 0;
+            width: 100%;
+            background-color: #fefefe;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .navbar a {
+            color: rgb(16, 16, 16);
+            text-decoration: none;
+            padding: 10px 15px;
+            background-color: #dceaff;
+            border-radius: 5px;
+        }
+        .navbar a:hover {
+            background-color: #003f80;
+        }
+        .section {
+            height: 100vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            border-bottom: 2px solid #ddd;
+            flex-direction: column;
+        }
+        
+        #section1 { background-color: #c8d7cf; } 
+        #section2 { background-color: #6b7a6f; }
+        #section3 { background-color: #cce5ff; }
+        #section4 { background-color: #fff3cd; }
+        #section5 { background-color: #deffcd; }
+        #section6 { background-color: #deffcd; }
+
+        footer{
+          background-image:url('GGOLF.jpg');
+          text-align: center;
+          color: #060505;
+          position: relative;
+          overflow: hidden;
+          padding: 49px  19px;
+          border: 1px solid #000;
+        }
+        footer .logo-footer{
+            width: 90px;
+            height: 90px;
+            margin-bottom: 15px;
+        }
+        footer .icon a{
+            color: #FFF;
+            margin: 0 15px;
+            transition: 0.3s;
+            font-size: 22px;
+        }
+        footer .link a{
+            color: #060505;
+            margin: 0 20px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        footer .link a:hover{
+            text-decoration: underline;
+        }
+        footer .gg{
+            background: #847e7e;
+            padding: 11px  19px;
+            color: #060505;
+            border: none;
+            margin-top: 16px;
+            cursor: pointer;
+            border-radius:5px ;
+            font-weight: bold;
+        }
+        .Accessibility{
+            display: none;
+            background: #fff;
+            color: #060505;
+            position: absolute;
+            border-radius: 10px;
+            padding: 20px;
+            bottom: 80px;
+            left: 49%;
+            box-shadow: 0 0 14px rgba(0,0,0,0.3);
+            transform: translateX(-49%);
+            text-align: left;
+        }
+        .dark-mode{
+            background: #222;
+            color: #fff;
+        }
+        footer .dark-mode{
+            background: #111;
+        }
+        .move{
+            top: -20px;
+            width: 100%;
+            height: 60px;
+            position: absolute;
+            background: url(audio-waves.png);
+            background-size: cover;
+        }
+
+        /* زر Revers */
+        .contact-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .contact-btn {
+            padding: 10px 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #1e3d59, #ff6b6b);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .contact-btn:hover {
+            background: linear-gradient(135deg, #0b3d91, #ff3b3b);
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <script>
+        function toggleAccessibility(){
+          var panel=document.getElementById("Accessibility1");
+          panel.style.display=panel.style.display=="block"? "none":"block";
+        }
+        function toggleDarkMode(){
+          document.body.classList.toggle("dark-mode");
+        }
+        function scrollToNavbar(){
+            const navbar = document.getElementById('navbar');
+            if(navbar){
+                navbar.scrollIntoView({behavior:'smooth'});
+            }
+        }
+    </script>
+
+    <header>
+        <img src="Hall in on (1).jpg" alt="Logo" id="img1" width="70" height="70">
+        <nav>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+                <li><a href="Offers.html">Offers</a></li>
+                <li><a href="shop.html">Shop</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <img src="Untitled design.jpg" alt="main" id="imgog">
+        <h2>Services</h2>
+    </main>
+
+    <br><br><br><br><br>
+    <h1 style=" text-align: center; ">Services</h1>
+    <br><br>
+
+    <div class="navbar" id="navbar">
+        <a href="#section1">Two Golf Clubs</a>
+        <a href="#section2">Cafes </a>
+        <a href="#section3">Hotels</a>
+        <a href="#section4"> Restaurants </a>
+        <a href="#section5"> Additional Activities  </a>
+        <a href="#section6"> Additional Activities  </a>
+    </div>
+    <br><br><br><br>
+
+    <!-- SECTION 1 -->
+    <div id="section1" class="section">
+        <div class="div-g">
+            <div class="gallery"> 
+                <img src="Untitled design (10).png" alt="clup" width="600" height="400">
+                <div class="desc">Welcome to the first club, an excellent club that contains enjoyable exercises during your trip</div>
+            </div>
+            <div class="gallery">
+                <img src="Untitled design (11).png" alt="clup" width="600" height="400">
+                <div class="desc">Welcome to the second club, a good club that contains simple enjoyable exercises for you and your family during your trip</div>
+            </div>
+        </div>
+        <div class="contact-wrapper">
+            <button class="contact-btn" onclick="scrollToNavbar()">Revers</button>
+        </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div id="section2" class="section">
+        <div class="div-g">
+            <div class="gallery"> 
+                <img src="Untitled design (14).png" alt="plar" width="600" height="400">
+                <div class="desc">This café, part of a golf resort, offers a cozy ambiance with stylish decor, great drinks, and delicious snacks.</div>
+            </div>
+            <div class="gallery">
+                <img src="image (6).png" alt="cafe" width="600" height="400">
+                <div class="desc">The café that combines playing, drinking and the most visited</div>
+            </div>
+        </div>
+        <div class="contact-wrapper">
+            <button class="contact-btn" onclick="scrollToNavbar()">Revers</button>
+        </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div id="section3" class="section">
+        <div class="div-g">
+            <div class="gallery">
+                <img src="holtle4.jpg" alt="hotel" width="600" height="400">
+                <div class="desc">Resort Praia Dourada is perfect for families and long stays, offering spacious accommodations and a relaxing atmosphere with stunning beach views. Enjoy exceptional service and a variety of amenities for an unforgettable experience.</div>
+            </div>
+            <div class="gallery">
+                <img src="golf h 1.jpg" alt="hotel" width="450" height="250">
+                <div class="desc">Golf Resort Hotel is perfect for families and long stays, offering spacious accommodations and a relaxing atmosphere with beautiful golf course views. Enjoy exceptional service and a variety of amenities for a memorable experience.</div>
+            </div>
+        </div>
+        <div class="contact-wrapper">
+            <button class="contact-btn" onclick="scrollToNavbar()">Revers</button>
+        </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div id="section4" class="section">
+        <div class="div-g">
+            <div class="gallery"> 
+                <img src="image (8).png" alt="food" width="600" height="400">
+                <div class="desc">Restaurante La Tavola Italiana brings the authentic taste of Italy to Portugal, offering classic Italian dishes made with fresh, high-quality ingredients. It provides a warm, welcoming atmosphere, perfect for family dinners or special occasions.</div>
+            </div>
+            <div class="gallery">
+                <img src="image (7).png" alt="food" width="450" height="250">
+                <div class="desc">Sabor do Mar Restaurant offers a unique dining experience, specializing in fresh seafood and traditional Portuguese dishes. With a cozy ambiance and excellent service, it's the perfect spot for a relaxing meal with a view of the ocean.</div>
+            </div>
+        </div>
+        <div class="contact-wrapper">
+            <button class="contact-btn" onclick="scrollToNavbar()">Revers</button>
+        </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div id="section5" class="section">
+        <div class="div-g">
+            <div class="gallery">
+                <img src="image (9).png" alt="plar" width="600" height="400">
+                <div class="desc">The resort provides professional golf lessons, catering to players of all levels to enhance their techniques.</div>
+            </div>
+            <div class="gallery">
+                <img src="image (10).png" alt="help" width="600" height="400">
+                <div class="desc">The glowing golf courses at night create a unique and breathtaking atmosphere, allowing players to enjoy the game under beautiful lights.</div>
+            </div>
+        </div>
+        <div class="contact-wrapper">
+            <button class="contact-btn" onclick="scrollToNavbar()">Revers</button>
+        </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div id="section6" class="section">
+        <div class="div-g">
+            <div class="gallery">
+                <img src="image (11).png" alt="help" width="600" height="400">
+                <div class="desc">Hole-in-One Resort offers digital training programs, helping golfers improve their skills with advanced technology.</div>
+            </div>
+            <div class="gallery">
+                <img src="R.jpeg" alt="help" width="600" height="400">
+                <div class="desc">A golf equipment carrying service is available, ensuring convenience and ease for players on the course.</div>
+            </div>
+        </div>
+        <div class="contact-wrapper">
+            <button class="contact-btn" onclick="scrollToNavbar()">Revers</button>
+        </div>
+    </div>
+
+    <footer>
+        <br><br>
+        <div class="move"></div>
+        <img src="Hall_in_on__1_-removebg-preview.png" alt="logo" class="logo-footer">
+        <div class="icon">
+          <a href="https://x.com/"><img src="twitter (1).png" alt="twitter" class="twitter-footer" width="20px" height="20px"></a>
+          <a href="https://www.instagram.com/holeinone.14/"><img src="instagram (1).png" alt="instagram" class="instagram-footer" width="20px" height="20px"></a>
+          <a href="https://www.youtube.com/@holein2882"><img src="youtube.png" alt="youtube" class="youtube-footer" width="20px" height="20px"></a>
+          <a href="https://www.facebook.com/"><img src="facebook (1).png" alt="facebook" class="facebook-footer" width="20px" height="20px"></a>
+        </div>
+        <div class="link">
+          <a href="contactus.html">Contact Us</a>
+          <a href="booking.html">Booking</a>
+        </div>
+        <button class="gg" onclick="toggleAccessibility()">Accessibility</button>
+        <div class="Accessibility" id="Accessibility1">
+          <p><button onclick="toggleDarkMode()"> Activate dark mode </button></p>
+          <p>If you encounter a problem, call  </p>
+          <p>📞 216-62581-54</p>
+        </div>
+    </footer>
+
+</body>
+</html>

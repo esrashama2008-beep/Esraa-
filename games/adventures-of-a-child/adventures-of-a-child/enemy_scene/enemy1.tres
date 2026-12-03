@@ -1,0 +1,127 @@
+[gd_resource type="SpriteFrames" load_steps=23 format=3 uid="uid://y4vntchtr1bf"]
+
+[ext_resource type="Texture2D" uid="uid://ql6xn86x3pgi" path="res://enemy/enemy1/Attack1.png" id="1_bpt24"]
+[ext_resource type="Texture2D" uid="uid://dys134fpgt2l1" path="res://enemy/enemy1/Attack2.png" id="2_s6460"]
+[ext_resource type="Texture2D" uid="uid://cacrl27etp1wq" path="res://enemy/enemy1/Attack3.png" id="3_gd4r4"]
+[ext_resource type="Texture2D" uid="uid://cfvgkip4hmspm" path="res://enemy/enemy1/Attack4.png" id="4_2hltc"]
+[ext_resource type="Texture2D" uid="uid://cyjrsoocg6yh4" path="res://enemy/enemy1/Attack5.png" id="5_o7e08"]
+[ext_resource type="Texture2D" uid="uid://ckv80wk8ubjg5" path="res://enemy/enemy1/Death1.png" id="6_o1nb6"]
+[ext_resource type="Texture2D" uid="uid://bljxiroder6g0" path="res://enemy/enemy1/Death2.png" id="7_t7jg6"]
+[ext_resource type="Texture2D" uid="uid://cmcin2t7ftb00" path="res://enemy/enemy1/Death3.png" id="8_e33ce"]
+[ext_resource type="Texture2D" uid="uid://3t8sff5kov26" path="res://enemy/enemy1/Death4.png" id="9_m5ffp"]
+[ext_resource type="Texture2D" uid="uid://30fati50lv5x" path="res://enemy/enemy1/Death5.png" id="10_ho2uh"]
+[ext_resource type="Texture2D" uid="uid://bgirsm2unc5tx" path="res://enemy/enemy1/Death6.png" id="11_4hn0m"]
+[ext_resource type="Texture2D" uid="uid://c2x8bhdumj6oe" path="res://enemy/enemy1/Hurt1.png" id="12_mjewb"]
+[ext_resource type="Texture2D" uid="uid://oy8jptggsu35" path="res://enemy/enemy1/Hurt2.png" id="13_ly338"]
+[ext_resource type="Texture2D" uid="uid://b7k71fmc6tssy" path="res://enemy/enemy1/Idle1.png" id="14_0r1mj"]
+[ext_resource type="Texture2D" uid="uid://br43vb75cjheb" path="res://enemy/enemy1/Idle2.png" id="15_sh02i"]
+[ext_resource type="Texture2D" uid="uid://djb884ukese4w" path="res://enemy/enemy1/Idle3.png" id="16_nsefd"]
+[ext_resource type="Texture2D" uid="uid://dj46b7rnsbi6r" path="res://enemy/enemy1/Walk1.png" id="17_w2d6j"]
+[ext_resource type="Texture2D" uid="uid://c5s2p74bxbfd0" path="res://enemy/enemy1/Walk2.png" id="18_phuiv"]
+[ext_resource type="Texture2D" uid="uid://dudfephd43h0s" path="res://enemy/enemy1/Walk3.png" id="19_wavvg"]
+[ext_resource type="Texture2D" uid="uid://xeekrp0ig7ej" path="res://enemy/enemy1/Walk4.png" id="20_4qqib"]
+[ext_resource type="Texture2D" uid="uid://6m2q0thwid1" path="res://enemy/enemy1/Walk5.png" id="21_3d4ya"]
+[ext_resource type="Texture2D" uid="uid://bu5t8vbdbjqw8" path="res://enemy/enemy1/Walk6.png" id="22_pcwn8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bpt24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_s6460")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gd4r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2hltc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o7e08")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_o1nb6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_t7jg6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_e33ce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_m5ffp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ho2uh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4hn0m")
+}],
+"loop": true,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_mjewb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ly338")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_0r1mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_sh02i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nsefd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_0r1mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_sh02i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nsefd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_w2d6j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_phuiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_wavvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_4qqib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_3d4ya")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_pcwn8")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]

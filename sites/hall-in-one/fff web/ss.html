@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كل عام وأنتم بخير</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-top: 20%;
+            animation: fadeIn 3s;
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 2em;
+            animation: fall 3s infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -50px;
+                left: calc(50% - 10px);
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                left: calc(50% + 50px);
+                opacity: 0;
+            }
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background-color: #f00;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #c00;
+        }
+
+        /* الصفحة الثانية - الصواريخ */
+        .rocket {
+            position: absolute;
+            bottom: 0;
+            width: 30px;
+            height: 60px;
+            background-color: gray;
+            animation: launch 3s forwards;
+        }
+
+        @keyframes launch {
+            0% {
+                bottom: 0;
+                left: 50%;
+            }
+            100% {
+                bottom: 100%;
+                left: 50%;
+            }
+        }
+
+        .explosion {
+            position: absolute;
+            bottom: 80%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50%;
+            animation: explode 1s forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(5);
+                opacity: 0;
+            }
+        }
+
+        #secondPage {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الصفحة الأولى -->
+    <div id="firstPage">
+        <h1>كل عام وأنتم بخير</h1>
+        <div class="hearts-container">
+            <!-- Generate hearts -->
+            <div class="heart" style="animation-delay: 1s;">❤️</div>
+            <div class="heart" style="animation-delay: 2s;">❤️</div>
+            <div class="heart" style="animation-delay: 3s;">❤️</div>
+        </div>
+        <button onclick="showSecondPage()">انقر هنا</button>
+    </div>
+
+    <!-- الصفحة الثانية -->
+    <div id="secondPage">
+        <h1>حتى لو في عيد، إخواننا بنقصفوا وبموتوا...</h1>
+
+        <!-- صواريخ وتنفيذ القصف -->
+        <div class="rocket"></div>
+        <div class="explosion"></div>
+
+        <script>
+            setTimeout(function() {
+                alert('الحرب تتوقف إن شاء الله، دعونا ندعو لهم');
+            }, 5000);  // End of the explosion
+        </script>
+    </div>
+
+    <script>
+        // إضافة القلوب بشكل تفاعلي في الصفحة الأولى
+        function generateHearts() {
+            for (let i = 0; i < 10; i++) {
+                let heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.animationDelay = `${Math.random() * 3}s`;
+                document.body.appendChild(heart);
+            }
+        }
+        generateHearts();
+
+        // إظهار الصفحة الثانية عند الضغط على الزر
+        function showSecondPage() {
+            document.getElementById('firstPage').style.display = 'none';
+            document.getElementById('secondPage').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

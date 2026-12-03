@@ -1,0 +1,204 @@
+[gd_scene load_steps=13 format=3 uid="uid://dtvfk6iae3dkb"]
+
+[ext_resource type="Script" uid="uid://og7xd1nrqhpa" path="res://script/character_select.gd" id="1_ppjiv"]
+[ext_resource type="FontFile" uid="uid://dc01y85qdih7m" path="res://assets/Howdy Koala.otf" id="2_ejo3v"]
+[ext_resource type="Texture2D" uid="uid://dyybyj0pbvcx1" path="res://assets/تنزيل (5).jpeg" id="2_ppjiv"]
+[ext_resource type="Texture2D" uid="uid://bmu1ot4vwruxl" path="res://assets/rogue.png" id="5_bt2m8"]
+[ext_resource type="Texture2D" uid="uid://rq4m7e1f87ke" path="res://assets/mage.png" id="6_6lywx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ppjiv"]
+texture = ExtResource("2_ppjiv")
+modulate_color = Color(0.210938, 0.204124, 0.0722393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hob4"]
+bg_color = Color(0.261541, 0.65153, 0.799419, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bt2m8"]
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0.390625, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6lywx"]
+bg_color = Color(0.984375, 0.984375, 0.984375, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.32549, 0.921569, 0.0784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ppjiv"]
+bg_color = Color(0.953125, 0.953125, 0.953125, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.538777, 0.398392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7k0bf"]
+bg_color = Color(0.6, 0.208216, 0.176851, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pa1e4"]
+bg_color = Color(0.0984675, 0.226563, 0.0453277, 1)
+
+[node name="CharacterSelect" type="Control" groups=["selected_character"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -3.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ppjiv")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -2.0
+offset_right = 3931.0
+offset_bottom = 691.0
+scale = Vector2(0.295415, 0.945397)
+theme_override_styles/panel = SubResource("StyleBoxTexture_ppjiv")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+offset_left = 346.0
+offset_top = 55.0
+offset_right = 845.0
+offset_bottom = 93.0
+theme_override_fonts/font = ExtResource("2_ejo3v")
+theme_override_font_sizes/font_size = 30
+text = "Choose the character"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 346.0
+offset_top = 122.0
+offset_right = 845.0
+offset_bottom = 122.0
+rotation = -2.65323
+alignment = 1
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 2
+offset_left = 633.0
+offset_top = 565.0
+offset_right = 738.0
+offset_bottom = 615.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_7hob4")
+text = "level 1"
+icon_alignment = 1
+
+[node name="Button4" type="Button" parent="."]
+layout_mode = 2
+offset_left = 492.0
+offset_top = 563.0
+offset_right = 597.0
+offset_bottom = 613.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_7hob4")
+text = "level2
+"
+icon_alignment = 1
+
+[node name="rogue" type="Button" parent="."]
+layout_mode = 0
+offset_left = 681.0
+offset_top = 199.0
+offset_right = 889.0
+offset_bottom = 399.0
+theme_override_styles/hover = SubResource("StyleBoxFlat_bt2m8")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6lywx")
+
+[node name="TextureRect" type="TextureRect" parent="rogue"]
+modulate = Color(0.830335, 0.830335, 0.830335, 1)
+self_modulate = Color(0.955963, 0.955963, 0.955963, 1)
+layout_mode = 0
+offset_left = 19.0
+offset_top = -62.0
+offset_right = 273.0
+offset_bottom = 204.0
+texture = ExtResource("5_bt2m8")
+
+[node name="mage" type="Button" parent="."]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 206.0
+offset_right = 547.0
+offset_bottom = 406.0
+theme_override_styles/hover = SubResource("StyleBoxFlat_bt2m8")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6lywx")
+
+[node name="TextureRect" type="TextureRect" parent="mage"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -69.0
+offset_right = 260.0
+offset_bottom = 196.0
+texture = ExtResource("6_6lywx")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -488.0
+offset_top = 202.0
+offset_right = -239.0
+offset_bottom = 233.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 2
+offset_left = 527.0
+offset_top = 472.0
+offset_right = 704.0
+offset_bottom = 503.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Enter your name"
+
+[node name="LineEdit" type="LineEdit" parent="."]
+layout_mode = 2
+offset_left = 518.0
+offset_top = 510.0
+offset_right = 715.0
+offset_bottom = 541.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_ppjiv")
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 421.0
+offset_right = 544.0
+offset_bottom = 449.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_7k0bf")
+text = "Mage"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="."]
+layout_mode = 0
+offset_left = 682.0
+offset_top = 415.0
+offset_right = 890.0
+offset_bottom = 443.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pa1e4")
+text = "Rogue"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Button3" to="." method="Button_choose"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="rogue" to="." method="_on_rogue_pressed"]
+[connection signal="pressed" from="mage" to="." method="_on_mage_pressed"]

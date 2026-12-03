@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="Hall in on (1).jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        header{
+            background-color: #fffefe;
+            color: rgb(67, 66, 66);
+            width: 100%;
+            padding: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+    
+
+        nav ul li{
+            list-style: none;
+            display: inline-block;
+
+
+        }
+        nav ul li a{
+            text-decoration: none;
+            color: rgb(59, 58, 58);
+            font-size: 18px;
+            padding: 0 15PX;
+        }
+        nav ul li a:hover{
+            background-color: rgb(52, 122, 145);
+            color: rgb(229, 234, 235);
+            border-radius: 50px;
+            
+            
+        }
+        
+        
+
+        #img{
+            margin-left: 5px;
+        }
+         main img{
+            object-fit: cover;
+            top: 60px;
+            width: 1550px;
+         }
+         .reservation{
+            margin: 19px auto;
+            max-width: 460px;
+            box-shadow: 0px 0px 10px rgba(0, 0,0, 0.1);
+            background-color: #fffefe;
+            padding: 20px;
+            border-radius: 10px;
+         }
+        select,input{
+            margin: 5px 0;
+            padding: 10px;
+            font-size: 18px;
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #000;
+
+
+        }
+        .activity{
+            gap: 10px;
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            text-align: center;
+            margin-top: 10px;
+        }
+        .Activity-box{
+            border: 1px solid #989;
+            padding: 10px;
+            background-color: #fff;
+            cursor: pointer;
+            border-radius: 8px;
+            transform: 0.3s;
+        }
+        .service-box:hover {
+            background: #f8f9fa;}
+       .Activity-box img{
+        height: 40px;
+        width: 40px;
+        margin-bottom: 5px;
+
+       }
+       .Activity-box input{
+        display: none;
+       }
+       .selected{
+        border:  2px solid #232 !important;
+        background:#e6f5e6 !important;
+       }
+       button{
+        width: 100%;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        padding: 12px;
+        color: #fff;
+        background-color:#232;
+        font-size:18px;
+        transition: 0.3s; 
+
+       }
+       button:hover{
+        background-color:#250;
+       }
+
+
+    </style>
+</head>
+<body>
+   
+    <script>
+        function toggleAccessibility(){
+          var panel=document.getElementById("Accessibility1");
+          panel.style.display=panel.style.display=="block"?
+    "none":"block";    }
+    function toggleDarkMode(){
+      document.body.classList.toggle("dark-mode");
+    }
+      </script>
+    <header>
+    <img src="Hall in on (1).jpg" alt="Logo" id="img1" width="70" height="70">
+    
+    <nav>
+        <ul>
+            
+            <li><a href="services.html">Services</a></li>
+            <li><a href="main.html">Home</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="Offers.html">Offers</a></li>
+            <li><a href="shop.html">Shop</a></li>
+        </ul>
+     </nav>
+</header>
+<main>
+    <img src="Untitled design (4).jpg"alt="contact us">
+</main>
+<br><br><br><br>
+<div class="reservation">
+  <h3>Book a golf trip</h3> 
+  <input type="text" id="name1" placeholder="Enter your name" required> 
+  <input type="number" id="old" placeholder="Enter your age" required>
+  <input type="email" id="gmail" placeholder="Enter your email" required>
+  <input type="number" id="days" placeholder="Duration(days)" required oninput = "calculatePrice()" >
+  <input type="date" id="date" placeholder="Enter The Date " required>
+
+
+
+<h3>Choose the activities you want:</h3>
+<div class="activity">
+    <label class="Activity-box">
+        <input type="checkbox" class="Activity" value="10" onchange="calculatePrice()" onclick="toggleService(this)">
+        <img src="golf_icon_124467.png">
+        <p> A training ground illuminated by scouts(+$10/day)</p>
+    </label>
+    <label class="Activity-box">
+        <input type="checkbox" class="Activity" value="10" onchange="calculatePrice()" onclick="toggleService(this)">
+        <img src="cryptocurrency_transactions_digital_payment_online_banking_e_commerce_icon_260968.png" alt="digital">
+        <p>Digital Training (+$10/day)</p>
+    </label>
+    <label class="Activity-box">
+        <input type="checkbox" class="Activity" value="10" onchange="calculatePrice()" onclick="toggleService(this)">
+        <img src="golf_golf_club_stick_bag_sport_game_icon_228566.png">
+        <p>  Golf assistance service.(+$10/day)</p>
+    </label>
+    <label class="Activity-box">
+        <input type="checkbox" class="Activity" value="10" onchange="calculatePrice()" onclick="toggleService(this)">
+        <img src="golf_icon-icons.com_67228.png">
+        <p>  Golf Lessons (+$10/day)</p>
+    </label>
+</div>
+<h3>Total Price:<span id="price">0</span>$</h3>
+<button onclick="confirBooking()">complete Booking</button>
+</div>
+<br><br>
+<script>
+    function calculatePrice(){
+     let duration=parseInt(document.getElementById("days").value)|| 0;
+     let pricePerDay=200;
+     let basePrice= duration*pricePerDay;
+
+ let serviceTotal=0;
+ document.querySelectorAll(".Activity:checked").forEach(activity=>{
+     serviceTotal+= parseInt(activity.value)*duration;
+ });
+     let totalPrice = basePrice + serviceTotal;
+     document.getElementById("price").textContent = totalPrice? totalPrice :0;
+
+    } 
+    function toggleService(checkbox){
+     let box=checkbox.parentElement;
+     if(checkbox.checked){
+         box.classList.add("selected");
+     }else{
+         box.classList.remove("selected");
+
+     }
+     calculatePrice();
+    }
+    function confirBooking(){
+     let name=document.getElementById("name1").value;
+     let age=document.getElementById("old").value;
+     let email=document.getElementById("gmail").value;
+     let duration=document.getElementById("days").value;
+     let date=document.getElementById("date").value;
+     let totalPrice=document.getElementById("price").textContent;
+
+     if(!name || !age || !email || !duration || !date){
+         alert("Please fill in the full fields");
+         return;
+     }
+     let confirmation=confirm(`Are you sure to book the trip on ${date} for ${duration} days?nTotal price: ${totalPrice} $`)
+     if(confirmation){
+         alert(`Booked successfully! Were waiting for you until then`)
+         }
+     }
+
+ </script>
+</body>
+</html>

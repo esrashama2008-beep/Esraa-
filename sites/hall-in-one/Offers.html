@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="Hall in on (1).jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        header{
+            background-color: #ffffff;
+            color: rgb(67, 66, 66);
+            width: 100%;
+            padding: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+    
+
+        nav ul li{
+            list-style: none;
+            display: inline-block;
+
+
+        }
+        nav ul li a{
+            text-decoration: none;
+            color: rgb(59, 58, 58);
+            font-size: 18px;
+            padding: 0 15PX;
+        }
+        nav ul li a:hover{
+            background-color: rgb(52, 122, 145);
+            color: rgb(229, 234, 235);
+            border-radius: 50px;
+            
+            
+        }
+        
+        
+
+        #img{
+            margin-left: 5px;
+        }
+         main img{
+            object-fit: cover;
+            top: 60px;
+            width: 1550px;
+         }
+         .offersn { width: 80%; margin: auto; }
+        .offers { background: white; padding: 20px; margin: 20px 0; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .one-offers { position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: 10px; }
+        .oferrs img { width:650px; height: 420px; display: none; }
+        .oferrs  img.inf { display: block; }
+        .btn { padding: 10px 20px; background: green; color: white; border: none; cursor: pointer; margin: 10px; border-radius: 5px; }
+        .details { display: none; text-align: right; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+    <img src="Hall in on (1).jpg" alt="Logo" id="img1" width="70" height="70">
+     <nav>
+        <ul>
+            
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="main.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+        </ul>
+     </nav>
+</header>
+<main>
+    <img src="Untitled design (3).jpg"alt="contact us">
+</main>
+<br><br><br><br><br><br>
+<h3 style="text-align: center;">Offers</h3>
+<br><br><br><br><br>
+<div class="offersn">
+    <h2>Offers Hall In One </h2>
+    <div class="offers-golf" id="golf-offers1">
+        <h3>Five rounds  </h3>
+        <div class="one-offers">
+            <div class="oferrs" id="offe1">
+                <img src="5 3.jpg" class="inf">
+                <img src="52.jpg">
+                <img src="5 3.jpg">
+            </div>
+        </div>
+   <button onclick="nextslide(1)">next</button>
+   <button class="btn" onclick="toggleDetails(1)">View offer details</button>
+   <button class="btn" onclick="book(1500,'Five rounds')">Book Now</button>
+    <p class="details" id="details1">▪ Five nights full board in a luxurious suite<br>▪ Five rounds - 18 holes<br>▪ One round guaranteed at the C.V. Stadium<br>▪ Free digital training session  </p>
+</div>
+<div class="offers" id="offers-two-golf">
+    <h3>Triple tee</h3>
+    <h5>▪ Two nights' stay in a double room with breakfast▪<br> Three rounds - 18 holes<br>▪ Free trolley<br>▪ rental 20% discount for Pro Shop</h5>
+    <div class="thrree-offers">
+        <div class="oferrs" id="offe2">
+            <img src="" class="inf">
+            <img src="">
+            <img src="">
+        </div>
+    </div>
+    <button onclick="nextslide(1)">next</button>
+    <button class="btn" onclick="book(1500,'Five rouds')">Book Now</button>
+     <p class="details" id="details2">▪ Two nights' stay in a double room with breakfast▪<br> Three rounds - 18 holes<br>▪ Free trolley<br>▪ rental 20% discount for Pro Shop</p>
+
+</div>
+<div class="offers" id="three-offers">
+    <h3>Relaxation break    </h3>
+    <h5>▪ Overnight stay with full▪<br> breakfast Dinner at one of the resort's<br>▪ restaurants Complimentary club rental</h5>
+    <div class="tow-offers">
+        <div class="oferrs" id="offe3">
+            <img src="5 3.jpg" class="inf" >
+            <img src="">
+
+        </div>
+    </div>
+    <button onclick="nextslide(1)">next</button>
+   
+    <button class="btn" onclick="book(1500,'Five rounds')">Book Now</button>
+     <p class="details" id="details3">▪ Overnight stay with full▪<br> breakfast Dinner at one of the resort's<br>▪ restaurants Complimentary club rental</p>
+</div>
+
+</div>
+<script>
+    function nextSlide(packageId) {
+        let oferrs = document.querySelectorAll(`#offe${packageId} img`);
+        let infIndex = Array.from(slides).findIndex(img => img.classList.contains('active'));
+       oferrs[infIndex].classList.remove('inf');
+        let nextIndex = (infIndex + 1) % oferrs.length;
+        oferrs[nextIndex].classList.add('inf');
+    }
+
+    function toggleDetails(packageId) {
+        let details = document.getElementById(`details${packageId}`);
+        details.style.display = details.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function book(price, name) {
+        let confirmBooking = confirm(`The price of the package ${name} is ${price}$, would you like to book?`);
+        if (confirmBooking) {
+            alert( `${price}$ has been deducted from your account and the offer has been booked successfully!`);
+        }
+    }
+
+</script>
+<br><br>
+<h2 style="text-align: center;"> Packages are available for corporate events and long stays.<br> Customers must contact the company
+    to arrange any custom packages.</h2>
+<br><br>
+<button style="align-items: center;" ><a href="contactus.html" style="text-align: center;">Contact Us</a></button>
+<br><br>
+<br>
+
+</body>
+</html>

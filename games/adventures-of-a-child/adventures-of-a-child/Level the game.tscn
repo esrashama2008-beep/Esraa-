@@ -1,0 +1,155 @@
+[gd_scene load_steps=13 format=3 uid="uid://bur1n7f2cdl8c"]
+
+[ext_resource type="Script" uid="uid://b5t2lfthptq7d" path="res://script/level_the_game.gd" id="1_bm5wd"]
+[ext_resource type="Texture2D" uid="uid://dhe5lv4i71meb" path="res://assets/header.png" id="1_y5rx4"]
+[ext_resource type="PackedScene" uid="uid://ccnwiaojxxolv" path="res://score_item.tscn" id="3_qdgpy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bm5wd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2hrw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n838e"]
+bg_color = Color(0.629642, 0.61755, 0.303732, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u1wsp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ulfpu"]
+bg_color = Color(0.279829, 0.695185, 0.428076, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.000693897, 0.000693898, 0.000693897, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_psyb4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_daiv1"]
+bg_color = Color(0.405805, 0.649062, 0.663056, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7n5f4"]
+bg_color = Color(0.631373, 0.615686, 0.301961, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rktff"]
+bg_color = Color(0.171653, 0.315303, 0.149164, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="LevelTheGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bm5wd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -7.0
+offset_right = 1165.0
+offset_bottom = 650.0
+color = Color(0.722941, 0.670444, 0.558761, 1)
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 47.0
+offset_top = -54.0
+offset_right = 288.0
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bm5wd")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_r2hrw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n838e")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u1wsp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ulfpu")
+text = "1"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -50.0
+offset_right = -32.0
+offset_bottom = 169.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_psyb4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_daiv1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7n5f4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rktff")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ulfpu")
+text = "2"
+
+[node name="Header" type="Sprite2D" parent="."]
+position = Vector2(560, 130)
+scale = Vector2(0.669118, 0.522727)
+texture = ExtResource("1_y5rx4")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 308.0
+offset_top = 280.0
+offset_right = 509.0
+offset_bottom = 349.0
+theme_override_font_sizes/font_size = 50
+text = "🎀"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 642.0
+offset_top = 280.0
+offset_right = 843.0
+offset_bottom = 349.0
+theme_override_font_sizes/font_size = 50
+text = "🎀"
+
+[node name="ScoreItem" parent="." instance=ExtResource("3_qdgpy")]
+position = Vector2(131, 226)
+
+[node name="ScoreItem2" parent="." instance=ExtResource("3_qdgpy")]
+position = Vector2(479, 237)
+
+[node name="ScoreItem" parent="ScoreItem2" instance=ExtResource("3_qdgpy")]
+position = Vector2(-280, 246)
+
+[node name="ScoreItem" parent="ScoreItem2/ScoreItem" instance=ExtResource("3_qdgpy")]
+position = Vector2(362, 63)
+
+[node name="ScoreItem" parent="ScoreItem2/ScoreItem/ScoreItem" instance=ExtResource("3_qdgpy")]
+position = Vector2(408, -279)
+
+[node name="ScoreItem" parent="ScoreItem2/ScoreItem/ScoreItem/ScoreItem" instance=ExtResource("3_qdgpy")]
+position = Vector2(23, 209)
+
+[connection signal="pressed" from="Button" to="." method="_on_level1_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_level2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_level3_pressed"]

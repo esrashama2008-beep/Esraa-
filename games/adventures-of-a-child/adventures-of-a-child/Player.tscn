@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bx7pnwurvkr6"]
+
+[ext_resource type="Script" uid="uid://b8ikkfq1brt8k" path="res://player.gd" id="1_45q2m"]
+[ext_resource type="SpriteFrames" uid="uid://bquw48uacl0hk" path="res://Characters/mage/mage.tres" id="2_kpjcp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6n436"]
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_45q2m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(23, -21)
+sprite_frames = ExtResource("2_kpjcp")
+animation = &"mage_High_jump"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 7)
+shape = SubResource("CircleShape2D_6n436")
+
+[node name="HurtTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="jump" type="AudioStreamPlayer2D" parent="."]
